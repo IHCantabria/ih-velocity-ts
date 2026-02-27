@@ -1,36 +1,46 @@
 {
-  "name": "leaflet-velocity-ts",
-  "version": "1.2.0",
-  "description": "Visualise velocity layers with leaflet (Typescript fork)",
-  "main": "dist/leaflet-velocity.js",
+  "name": "ih-velocity-ts",
+  "version": "1.3.0",
+  "description": "Visualize velocity layers such as wind, ocean currents, and waves using Leaflet and MapLibre",
+  "exports": {
+    "./leaflet": {
+      "import": "./dist/leaflet-velocity.esm.js",
+      "require": "./dist/leaflet-velocity.js"
+    },
+    "./maplibre": {
+      "import": "./dist/maplibre-velocity.esm.js",
+      "require": "./dist/maplibre-velocity.js"
+    }
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "webpack --stats-modules --mode production",
     "watch": "webpack --progress --watch --mode development"
   },
-  "author": "Dan Wild <danwild@y7mail.com>",
+  "author": "Sergio Cózar <sergiocozar.r@gmail.com>",
   "contributors": [
     "Cyrille Meichel <me@noopy.fr>",
-    "Jordan N. <me@0nza.dev>"
+    "Jordan Nijean <contact@jordan-nijean.com>",
+    "Sergio Cózar <sergiocozar.r@gmail.com>"
   ],
   "repository": {
-    "url": "https://github.com/0nza1101/leaflet-velocity-ts",
+    "url": "https://github.com/IHCantabria/ih-velocity-ts.git",
     "type": "git"
   },
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE.md",
   "devDependencies": {
-    "@teamsupercell/typings-for-css-modules-loader": "^2.5.2",
-    "css-loader": "^7.1.2",
-    "sass-loader": "^16.0.5",
-    "style-loader": "^4.0.0",
-    "ts-loader": "^9.5.2",
-    "typescript": "^5.8.3",
-    "webpack": "^5.99.9",
-    "webpack-cli": "^6.0.1",
+    "@teamsupercell/typings-for-css-modules-loader": "^2.5.1",
+    "css-loader": "^6.7.3",
+    "sass-loader": "^13.2.0",
+    "style-loader": "^3.3.1",
+    "ts-loader": "^9.4.2",
+    "typescript": "^4.9.4",
+    "webpack": "^5.75.0",
+    "webpack-cli": "^5.0.1",
     "webpack-node-externals": "^3.0.0"
   },
   "dependencies": {
-    "@types/leaflet": "^1.9.19",
-    "leaflet": "1.9.4"
+    "@types/leaflet": "^1.9.0",
+    "leaflet": "1.9.3"
   }
 }
