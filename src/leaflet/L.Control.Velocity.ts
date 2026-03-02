@@ -185,8 +185,7 @@ export default class ControlVelocity {
         unit = this.options.speedUnit;
       }
 
-      template = `<strong>${this.options.velocityType} ${this.options.directionString}: </strong> ${deg.toFixed(2)}°${cardinal}, 
-                  <strong>${labelString}: </strong> ${variableOutput} ${unit}`;
+      template = `<strong>${this.options.velocityType} ${this.options.directionString}: </strong> ${deg.toFixed(2)}°${cardinal}, <strong>${labelString}: </strong> ${variableOutput} ${unit}`;
     } else {
       template = this.options.emptyString;
     }
