@@ -1,6 +1,6 @@
 {
   "name": "ih-velocity-ts",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Visualize velocity layers such as wind, ocean currents, and waves using Leaflet and MapLibre",
   "exports": {
     "./leaflet": {
