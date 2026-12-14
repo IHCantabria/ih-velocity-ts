@@ -24,6 +24,18 @@ export interface VelocityOptions {
     velocityScale: number;
     colorScale: string[];
     opacity: number;
+    // WAVE MODE
+    waveMode?: boolean;
+    wavesParticlesSeparation?: number;
+    waveStyle?: 'dashes' | 'crests';
+    crestSize?: number;
+    crestHeightRange?: number[];
+    crestSpacing?: number;
+    crestSpeed?: number;
+    crestLife?: number;
+    crestColorMode?: 'scale' | 'direction';
+    crestFoam?: boolean;
+    crestThickness?: number;
     onAdd: Function;
     onRemove: Function;
 }

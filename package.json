@@ -13,7 +13,7 @@
     }
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "tsc -p tsconfig.test.json && node --test \".test-build/test/*.test.js\"",
     "build": "webpack --stats-modules --mode production",
     "watch": "webpack --progress --watch --mode development"
   },

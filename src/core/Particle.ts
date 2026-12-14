@@ -7,6 +7,10 @@ export default class Particle {
   public maxAge: number;
   public intensity: number;
   public waveHeight: number;
+  /** Random 0..1 per life: size, lifetime and foam of a crest. */
+  public seed: number;
+  /** Direction of travel, radians clockwise from north (crest colours). */
+  public angle: number;
 
   constructor(x: number, y: number, maxAge: number) {
     this.x = x;
@@ -17,6 +21,8 @@ export default class Particle {
     this.maxAge = maxAge;
     this.intensity = 0;
     this.waveHeight = 0;
+    this.seed = Math.random();
+    this.angle = 0;
   }
 
   reset(x: number, y: number) {
@@ -25,6 +31,7 @@ export default class Particle {
     this.xt = x;
     this.yt = y;
     this.age = 0;
+    this.seed = Math.random();
   }
 
   get isDead(): boolean {

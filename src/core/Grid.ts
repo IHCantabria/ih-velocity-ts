@@ -8,6 +8,9 @@ export default class Grid {
   private Δφ: number;
   private height: number;
   private width: number;
+  // 1 where the source cell had data. Vector turns missing u/v into 0, so the
+  // grid alone cannot tell land from calm water.
+  private valid: Uint8Array | null;
 
   constructor(
     data: Vector[],
@@ -16,7 +19,8 @@ export default class Grid {
     Δφ: number,
     Δλ: number,
     height: number,
-    width: number
+    width: number,
+    valid: Uint8Array | null = null
   ) {
     this.data = data;
     this.φ0 = φ0;
@@ -25,6 +29,7 @@ export default class Grid {
     this.Δφ = Δφ;
     this.height = height;
     this.width = width;
+    this.valid = valid;
   }
 
   get valueRange(): number[] {
@@ -78,6 +83,27 @@ export default class Grid {
     }
 
     return new Vector(0, 0, 0);
+  }
+
+  /**
+   * Whether the four cells around a point hold data (sea, for waves).
+   * @param λ Longitude
+   * @param φ Latitude
+   */
+  has(λ: number, φ: number): boolean {
+    const fλ = this.floorMod(λ - this.λ0, 360) / this.Δλ;
+    const fφ = (this.φ0 - φ) / this.Δφ;
+    const iλ = Math.floor(fλ);
+    const iφ = Math.floor(fφ);
+    if (iλ < 0 || iφ < 0 || iλ >= this.width || iφ >= this.height) return false;
+    const jλ = iλ + 1 >= this.width ? 0 : iλ + 1;
+    const jφ = iφ + 1 >= this.height ? iφ : iφ + 1;
+    const indices = [iλ + iφ * this.width, jλ + iφ * this.width, iλ + jφ * this.width, jλ + jφ * this.width];
+    if (this.valid) return indices.every((i) => this.valid[i] === 1);
+    return indices.every((i) => {
+      const cell = this.data[i];
+      return this.isValue(cell) && !(cell.waveHeight !== undefined && cell.waveHeight < 0);
+    });
   }
 
   /**
